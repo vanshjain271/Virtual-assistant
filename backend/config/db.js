@@ -1,12 +1,15 @@
-import mongoose from "mongoose"
+import mongoose from "mongoose";
+import dotenv from "dotenv";
 
-const connectDb=async ()=>{
-    try {
-        await mongoose.connect(process.env.MONGODB_URL)
-        console.log("db connected")
-    } catch (error) {
-        console.log(error)
-    }
-}
+dotenv.config(); // Load environment variables
 
-export default connectDb
+const connectDb = async () => {
+  try {
+    await mongoose.connect(process.env.MONGO_URI); // no options needed
+    console.log("MongoDB connected successfully");
+  } catch (error) {
+    console.error("MongoDB connection error:", error);
+  }
+};
+
+export default connectDb;
